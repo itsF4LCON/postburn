@@ -1,0 +1,35 @@
+name = "postburn"
+main = "build/index.js"
+compatibility_date = "2026-09-19"
+
+routes = [
+  { pattern = "burn.xivlabs.tech", custom_domain = true }
+]
+
+[build]
+command = "cargo install -q \"worker-build@^0.8\" && worker-build --release"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "SECRETS"
+class_name = "Secret"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Secret"]
+
+[[ratelimits]]
+name = "CREATE_LIMITER"
+namespace_id = "7101"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "OPEN_LIMITER"
+namespace_id = "7102"
+simple = { limit = 60, period = 60 }

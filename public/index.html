@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Postburn</title>
+<meta name="description" content="Send a secret that burns after one read.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='7' width='10' height='3' fill='%23ff3b1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="bar"><a href="/">xivlabs <span>/</span> postburn</a><span class="bar-note">end-to-end encrypted</span></div>
+<main>
+  <header>
+    <h1>postburn</h1>
+    <p class="lede">Write a secret. Send the link. It burns after one read.</p>
+  </header>
+
+  <form id="create" autocomplete="off">
+    <label for="message">Your secret</label>
+    <textarea id="message" rows="7" maxlength="50000" required spellcheck="false"
+      placeholder="A password, a key, a note only they should see"></textarea>
+
+    <div class="row">
+      <div class="field">
+        <label for="ttl">Burns unread after</label>
+        <select id="ttl">
+          <option value="3600">1 hour</option>
+          <option value="86400" selected>1 day</option>
+          <option value="604800">7 days</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="passphrase">Passphrase <span class="optional">(optional)</span></label>
+        <input id="passphrase" type="password" autocomplete="new-password">
+      </div>
+    </div>
+
+    <button type="submit" id="seal">Seal and get link</button>
+    <p class="error" id="create-error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" hidden>
+    <div class="redacted" id="sealed-bars" aria-hidden="true"></div>
+    <p class="status">Sealed. Only the link can open it.</p>
+    <label for="link">Your link. Anyone with it can read the secret once.</label>
+    <div class="copyrow">
+      <input id="link" readonly>
+      <button type="button" id="copy-link">Copy</button>
+    </div>
+    <p class="hint" id="pass-hint" hidden>Send the passphrase separately, for example by phone.</p>
+    <button type="button" class="quiet" id="another">Seal another secret</button>
+  </section>
+
+  <footer>
+    <p>Your browser encrypts the secret before it leaves the page. The key stays in the part of the link after <code>#</code>, which browsers never send to the server. The server keeps only the sealed data, and deletes it on the first read or when it expires.</p>
+  </footer>
+</main>
+</body>
+</html>
