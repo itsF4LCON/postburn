@@ -3,6 +3,7 @@ main = "build/index.js"
 compatibility_date = "2026-09-19"
 
 routes = [
+  { pattern = "burn.rangeerts.me", custom_domain = true },
   { pattern = "burn.xivlabs.tech", custom_domain = true }
 ]
 

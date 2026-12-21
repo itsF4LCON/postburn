@@ -50,4 +50,4 @@ wrangler dev
 wrangler deploy
 ```
 
-This serves the app on `burn.xivlabs.tech`. Change `routes` in `wrangler.toml` once `postburn.app` is registered.
+This serves the app on `burn.rangeerts.me`. Change `routes` in `wrangler.toml` once `postburn.app` is registered.
